@@ -4,6 +4,34 @@ Aplicativo Flutter de controle financeiro pessoal com persistência local em SQL
 
 > Atividade Prática — Desenvolvimento Mobile
 
+## Diagrama ER
+
+![Diagrama Entidade-Relacionamento](docs/diagrama-er.svg)
+
+```mermaid
+erDiagram
+    Categoria ||--o{ Lancamento : possui
+    Categoria {
+        int  id PK "AUTOINCREMENT"
+        text nome
+        text cor
+    }
+    Lancamento {
+        int  id            PK "AUTOINCREMENT"
+        text descricao
+        real valor
+        text tipo            "'receita' | 'despesa'"
+        text data            "ISO-8601"
+        int  categoria_id  FK "→ Categoria(id) ON DELETE CASCADE"
+    }
+```
+
+**Resumo:**
+- `Categoria` (PK `id`) — uma categoria pode estar associada a vários lançamentos.
+- `Lancamento` (PK `id`, FK `categoria_id`) — cada lançamento pertence a exatamente uma categoria.
+- Cardinalidade **1:N** (Categoria → Lancamento).
+- `ON DELETE CASCADE`: ao excluir uma categoria, os lançamentos vinculados são removidos.
+
 ## Funcionalidades
 
 - Cadastro, edição e exclusão de lançamentos (CRUD completo)
